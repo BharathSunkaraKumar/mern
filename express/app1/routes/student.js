@@ -1,18 +1,11 @@
 import express from "express";
+import { allStudents, createStudent, deleteStudent, updateStudent } from "../controllers/student.js";
 const router = express.Router()
 
-router.get('/all', (req, res) => {
-    res.send("All students")
-})
-router.post('/create', (req, res) => {
-    res.send("create students")
-})
-router.put('/update', (req, res) => {
-    res.send("update students")
-})
-router.delete('/delete', (req, res) => {
-    res.send("delete students")
-})
+router.get('/all', allStudents)
+router.post('/create', createStudent)
+router.put('/update', updateStudent)
+router.delete('/delete', deleteStudent)
 
 
 

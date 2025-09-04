@@ -1,5 +1,6 @@
 import express from 'express'
 import router from './routes/student.js'
+import { products } from './products.js'
 const app = express()
 
 // Http methos
@@ -26,6 +27,17 @@ app.get(/^\/users\/[0-9]{4}$/, (req, res) => {
 })
 
 app.use('/students', router)
+
+// app.get('/product', (req, res) => {
+//     const {category, id} = req.query
+//     res.send(`reponse ok product ${category} & product ID: ${id}`)
+// })
+
+app.get('/products', (req, res) => {
+    res.json(products)
+})
+
+
 
 
 app.listen( 8000 ,() => {
